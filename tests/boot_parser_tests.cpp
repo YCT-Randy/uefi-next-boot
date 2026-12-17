@@ -1,4 +1,4 @@
-﻿#include "boot_manager/core/boot_flow.h"
+#include "boot_manager/core/boot_flow.h"
 #include "boot_manager/core/boot_parser.h"
 
 #define CHECK(condition)     \
@@ -50,13 +50,13 @@ public:
 
 int main()
 {
-    const auto linux = parse_linux_entries(
+    const auto linux_entries = parse_linux_entries(
         "Boot0007*Windows Boot Manager HD(1,GPT,abc)/File(\\EFI\\Microsoft\\Boot\\bootmgfw.efi)\n"
         "Boot0008 ubuntu HD(2,GPT,def) File(\\EFI\\ubuntu\\shimx64.efi)\n"
         "Boot0009 device-only HD(3,GPT,ghi)\n");
-    CHECK(linux.size() == 2);
-    CHECK(linux[1].id == "0008");
-    CHECK(linux[1].efi_path.contains("EFI"));
+    CHECK(linux_entries.size() == 2);
+    CHECK(linux_entries[1].id == "0008");
+    CHECK(linux_entries[1].efi_path.contains("EFI"));
     CHECK(verify_linux_bootnext("BootNext: 0008\n", "0008"));
     CHECK(verify_windows_bootsequence(
         "Firmware Boot Manager\n---------------------\n"

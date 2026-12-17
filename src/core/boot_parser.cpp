@@ -1,8 +1,15 @@
 #include "boot_manager/core/boot_parser.h"
 
 #include <QRegularExpression>
+#include <QtGlobal>
 
 namespace {
+
+#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
+constexpr auto SkipEmptyParts = QString::SkipEmptyParts;
+#else
+constexpr auto SkipEmptyParts = Qt::SkipEmptyParts;
+#endif
 
 QString windows_entry_name(const QString &block, const QString &efi_path)
 {
@@ -40,7 +47,7 @@ QString windows_entry_name(const QString &block, const QString &efi_path)
     }
 
     const QStringList lines = block.split(
-        QRegularExpression(R"(\r?\n)"), Qt::SkipEmptyParts);
+        QRegularExpression(R"(\r?\n)"), SkipEmptyParts);
     return lines.isEmpty() ? QStringLiteral("未命名的 UEFI 項目")
                            : lines.first().trimmed();
 }
@@ -57,7 +64,7 @@ QVector<BootEntry> parse_windows_entries(const QString &output)
         R"((\\EFI\\[^\r\n\s]+))",
         QRegularExpression::CaseInsensitiveOption);
     const QStringList blocks = output.split(
-        QRegularExpression(R"(\r?\n\s*\r?\n)"), Qt::SkipEmptyParts);
+        QRegularExpression(R"(\r?\n\s*\r?\n)"), SkipEmptyParts);
     for (const QString &block : blocks)
     {
         const auto id_match = id_pattern.match(block);
@@ -87,7 +94,7 @@ QVector<BootEntry> parse_linux_entries(const QString &output)
     const QRegularExpression file_pattern(
         R"(File\(([^)]+)\))", QRegularExpression::CaseInsensitiveOption);
     const QStringList lines = output.split(
-        QRegularExpression(R"(\r?\n)"), Qt::SkipEmptyParts);
+        QRegularExpression(R"(\r?\n)"), SkipEmptyParts);
     for (const QString &line : lines)
     {
         const auto match = line_pattern.match(line);

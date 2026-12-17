@@ -30,7 +30,15 @@ If several Qt versions are installed, specify the Qt 6 kit with `-QtDir` so that
 
 ### Ubuntu
 
-On Ubuntu 22.04 or 24.04, install the distribution packages:
+On Ubuntu 20.04 (using Qt 5):
+
+```bash
+sudo apt update
+sudo apt install build-essential cmake qtbase5-dev \
+    libgl1-mesa-dev efibootmgr policykit-1 dpkg-dev
+```
+
+On Ubuntu 22.04 or 24.04 (using Qt 6):
 
 ```bash
 sudo apt update
@@ -38,7 +46,7 @@ sudo apt install build-essential cmake qt6-base-dev qt6-base-dev-tools \
     libgl1-mesa-dev efibootmgr policykit-1 dpkg-dev
 ```
 
-`qt6-base-dev` provides Qt Widgets and Concurrent. If package names differ for your Ubuntu release, check with `apt search`. See the [Qt Linux installation guide](https://doc.qt.io/qt-6/linux.html) and [package manager instructions](https://doc.qt.io/qt-6.10/linux-alternative-installers.html).
+The project is compatible with both Qt 5 and Qt 6. If package names differ for your Ubuntu release, check with `apt search`. See the [Qt Linux installation guide](https://doc.qt.io/qt-6/linux.html) and [package manager instructions](https://doc.qt.io/qt-6.10/linux-alternative-installers.html).
 
 ## Build and package
 

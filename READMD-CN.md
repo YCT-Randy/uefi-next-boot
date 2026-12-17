@@ -30,7 +30,15 @@ src/utils/                  命令執行工具實作
 
 ### Ubuntu
 
-在 Ubuntu 22.04／24.04 可先安裝發行版套件：
+在 Ubuntu 20.04（使用 Qt 5）：
+
+```bash
+sudo apt update
+sudo apt install build-essential cmake qtbase5-dev \
+    libgl1-mesa-dev efibootmgr policykit-1 dpkg-dev
+```
+
+在 Ubuntu 22.04／24.04（使用 Qt 6）：
 
 ```bash
 sudo apt update
@@ -38,7 +46,7 @@ sudo apt install build-essential cmake qt6-base-dev qt6-base-dev-tools \
     libgl1-mesa-dev efibootmgr policykit-1 dpkg-dev
 ```
 
-Qt Widgets 與 Concurrent 由 `qt6-base-dev` 提供。若套件名稱因 Ubuntu 版本而異，先用 `apt search` 確認。參考 [Qt 的 Linux 安裝說明](https://doc.qt.io/qt-6/linux.html)與 [Qt 的套件管理器說明](https://doc.qt.io/qt-6.10/linux-alternative-installers.html)。
+專案已相容 Qt 5 與 Qt 6。若套件名稱因 Ubuntu 版本而異，可先用 `apt search` 確認。參考 [Qt 的 Linux 安裝說明](https://doc.qt.io/qt-6/linux.html)與 [Qt 的套件管理器說明](https://doc.qt.io/qt-6.10/linux-alternative-installers.html)。
 
 ## 建置與打包
 

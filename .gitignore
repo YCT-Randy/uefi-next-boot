@@ -3,6 +3,8 @@
 /cmake-build-*/
 /dist/
 /dist-*/
+/_CPack_Packages/
+*.deb
 
 # 本機設定與憑證不應進入版本控制。
 .env

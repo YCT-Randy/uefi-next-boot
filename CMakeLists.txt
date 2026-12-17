@@ -9,7 +9,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 6.2 REQUIRED COMPONENTS Widgets Concurrent)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Concurrent)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Concurrent)
 
 add_library(boot_core
     src/core/boot_backend.cpp
@@ -20,11 +21,11 @@ add_library(boot_core
     src/platform/linux/linux_backend.cpp
 )
 target_include_directories(boot_core PUBLIC include)
-target_link_libraries(boot_core PUBLIC Qt6::Core)
+target_link_libraries(boot_core PUBLIC Qt${QT_VERSION_MAJOR}::Core)
 
 add_executable(boot-manager WIN32 src/main.cpp src/gui/main_window.cpp include/boot_manager/gui/main_window.h)
 target_compile_definitions(boot-manager PRIVATE BOOT_MANAGER_VERSION="${PROJECT_VERSION}")
-target_link_libraries(boot-manager PRIVATE boot_core Qt6::Widgets Qt6::Concurrent)
+target_link_libraries(boot-manager PRIVATE boot_core Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Concurrent)
 
 if(WIN32)
     configure_file(packaging/windows/app.rc.in ${CMAKE_CURRENT_BINARY_DIR}/app.rc @ONLY)
